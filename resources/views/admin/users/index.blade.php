@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,13 +20,13 @@
             --danger: #dc3545;
             --info: #17a2b8;
         }
-        
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--light);
             color: var(--dark);
         }
-        
+
         /* Sidebar */
         #sidebar {
             background-color: #2c3e50;
@@ -36,13 +37,13 @@
             width: 250px;
             z-index: 100;
         }
-        
+
         .sidebar-brand {
             padding: 1.5rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             text-align: center;
         }
-        
+
         .nav-link {
             color: rgba(255, 255, 255, 0.8);
             padding: 0.8rem 1.5rem;
@@ -50,26 +51,27 @@
             transition: all 0.2s;
             margin: 0.2rem 0;
         }
-        
-        .nav-link:hover, .nav-link.active {
+
+        .nav-link:hover,
+        .nav-link.active {
             background-color: rgba(255, 255, 255, 0.1);
             color: white;
             border-left: 3px solid var(--primary);
         }
-        
+
         .nav-link i {
             width: 20px;
             margin-right: 10px;
             text-align: center;
         }
-        
+
         /* Main Content */
         .main-content {
             margin-left: 250px;
             padding: 2rem;
             background-color: var(--light);
         }
-        
+
         /* Header */
         .dashboard-header {
             background: white;
@@ -79,7 +81,7 @@
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
             border-left: 4px solid var(--primary);
         }
-        
+
         /* Table */
         .data-table {
             background: white;
@@ -87,7 +89,7 @@
             overflow: hidden;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
         }
-        
+
         .table-header {
             background-color: white;
             padding: 1.5rem;
@@ -96,7 +98,7 @@
             justify-content: space-between;
             align-items: center;
         }
-        
+
         .table th {
             font-weight: 600;
             color: var(--dark);
@@ -105,17 +107,17 @@
             padding: 1rem;
             background-color: #f8f9fa;
         }
-        
+
         .table td {
             padding: 1rem;
             vertical-align: middle;
             border-bottom: 1px solid var(--border);
         }
-        
+
         .table tr:hover {
             background-color: #f8f9fa;
         }
-        
+
         /* Badge */
         .badge {
             padding: 0.5rem 1rem;
@@ -123,35 +125,40 @@
             border-radius: 20px;
             font-size: 0.85rem;
         }
-        
+
         .badge.admin {
             background-color: #e3f2fd;
             color: #1976d2;
         }
-        
+
         .badge.staff {
             background-color: #e8f5e9;
             color: #388e3c;
         }
-        
+
+        .badge.kepala_divisi {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
         .badge.viewer {
             background-color: #f3e5f5;
             color: #7b1fa2;
         }
-        
+
         /* Button Actions */
         .btn-action {
             padding: 0.375rem 0.75rem;
             border-radius: 6px;
             margin: 0 2px;
         }
-        
+
         /* User Info */
         .user-info {
             padding: 1.5rem;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
-        
+
         .user-avatar {
             width: 40px;
             height: 40px;
@@ -164,7 +171,7 @@
             font-size: 1.2rem;
             margin-right: 10px;
         }
-        
+
         /* Logout Button */
         .btn-logout {
             background: rgba(255, 255, 255, 0.1);
@@ -175,12 +182,12 @@
             transition: all 0.2s;
             width: 100%;
         }
-        
+
         .btn-logout:hover {
             background: rgba(255, 255, 255, 0.2);
             border-color: rgba(255, 255, 255, 0.3);
         }
-        
+
         /* Footer */
         .dashboard-footer {
             margin-top: 3rem;
@@ -189,7 +196,7 @@
             color: var(--secondary);
             font-size: 0.9rem;
         }
-        
+
         /* Responsive */
         @media (max-width: 768px) {
             #sidebar {
@@ -197,7 +204,7 @@
                 position: relative;
                 min-height: auto;
             }
-            
+
             .main-content {
                 margin-left: 0;
                 padding: 1rem;
@@ -205,6 +212,7 @@
         }
     </style>
 </head>
+
 <body>
     <div class="container-fluid p-0">
         <!-- Sidebar -->
@@ -214,7 +222,7 @@
                 <h4><i class="fas fa-tv me-2"></i>TVRI KALSEL</h4>
                 <small>Assignment Management System</small>
             </div>
-            
+
             <!-- Navigation -->
             <ul class="nav flex-column mt-3">
                 <li class="nav-item">
@@ -238,17 +246,17 @@
                     </a>
                 </li>
                 <li class="nav-item">
-    <a class="nav-link" href="{{ route('reports.index') }}">
-        <i class="fas fa-chart-bar"></i> Laporan
-    </a>
-</li>
+                    <a class="nav-link" href="{{ route('reports.index') }}">
+                        <i class="fas fa-chart-bar"></i> Laporan
+                    </a>
+                </li>
                 <li class="nav-item">
                     <a class="nav-link" href="#">
                         <i class="fas fa-cog"></i> Pengaturan
                     </a>
                 </li>
             </ul>
-            
+
             <!-- User Info & Logout -->
             <div class="user-info">
                 <div class="d-flex align-items-center mb-3">
@@ -260,7 +268,7 @@
                         <small class="text-white-50">Administrator</small>
                     </div>
                 </div>
-                
+
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="btn btn-logout">
@@ -269,7 +277,7 @@
                 </form>
             </div>
         </div>
-        
+
         <!-- Main Content -->
         <div class="main-content">
             <!-- Header -->
@@ -288,7 +296,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- Notifikasi -->
             @if(session('success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -296,14 +304,14 @@
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
             @endif
-            
+
             @if(session('error'))
             <div class="alert alert-danger alert-dismissible fade show" role="alert">
                 <i class="fas fa-exclamation-circle me-2"></i> {{ session('error') }}
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
             @endif
-            
+
             <!-- Table -->
             <div class="data-table mb-4">
                 <div class="table-header">
@@ -317,7 +325,7 @@
                         </button>
                     </div>
                 </div>
-                
+
                 <div class="table-responsive">
                     <table class="table">
                         <thead>
@@ -353,22 +361,22 @@
                                 </td>
                                 <td>
                                     @if($user->division)
-                                        <span class="badge bg-light text-dark">
-                                            {{ $user->division->name }}
-                                        </span>
+                                    <span class="badge bg-light text-dark">
+                                        {{ $user->division->name }}
+                                    </span>
                                     @else
-                                        <span class="text-muted">-</span>
+                                    <span class="text-muted">-</span>
                                     @endif
                                 </td>
                                 <td>
                                     <div class="d-flex">
-                                        <a href="{{ route('admin.users.edit', $user->id) }}" 
-                                           class="btn btn-action btn-outline-primary btn-sm">
+                                        <a href="{{ route('admin.users.edit', $user->id) }}"
+                                            class="btn btn-action btn-outline-primary btn-sm">
                                             <i class="fas fa-edit"></i>
                                         </a>
-                                        <form action="{{ route('admin.users.destroy', $user->id) }}" 
-                                              method="POST" 
-                                              onsubmit="return confirm('Apakah Anda yakin ingin menghapus pengguna ini?')">
+                                        <form action="{{ route('admin.users.destroy', $user->id) }}"
+                                            method="POST"
+                                            onsubmit="return confirm('Apakah Anda yakin ingin menghapus pengguna ini?')">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-action btn-outline-danger btn-sm">
@@ -393,7 +401,7 @@
                         </tbody>
                     </table>
                 </div>
-                
+
                 @if($users->count() > 0)
                 <div class="p-3 border-top">
                     <div class="d-flex justify-content-between align-items-center">
@@ -407,7 +415,7 @@
                 </div>
                 @endif
             </div>
-            
+
             <!-- Info Card -->
             <div class="row">
                 <div class="col-md-12">
@@ -416,36 +424,47 @@
                             <h5 class="card-title">
                                 <i class="fas fa-info-circle me-2 text-primary"></i>Informasi
                             </h5>
-                            <div class="row text-center">
-                                <div class="col-md-3">
+                            <div class="row text-center row-cols-2 row-cols-md-5">
+                                <div class="col mb-3">
                                     <div class="h4 fw-bold">{{ $users->where('role', 'admin')->count() }}</div>
                                     <div class="text-muted small">Administrator</div>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col mb-3">
                                     <div class="h4 fw-bold">{{ $users->where('role', 'staff')->count() }}</div>
                                     <div class="text-muted small">Staff</div>
                                 </div>
-                                <div class="col-md-3">
+
+                                <div class="col mb-3">
+                                    <div class="h4 fw-bold">{{ $users->where('role', 'kepala_divisi')->count() }}</div>
+                                    <div class="text-muted small">Kepala Divisi</div>
+                                </div>
+
+                                <div class="col mb-3">
                                     <div class="h4 fw-bold">{{ $users->where('role', 'viewer')->count() }}</div>
                                     <div class="text-muted small">Viewer</div>
                                 </div>
-                                <div class="col-md-3">
+
+                                <div class="col mb-3">
                                     <div class="h4 fw-bold">{{ $users->count() }}</div>
-                                    <div class="text-muted small">Total Pengguna</div>
+                                    <div class="text-muted small">Total</div>
                                 </div>
                             </div>
                             <hr>
                             <ul class="small text-muted mb-0">
-                                <li><strong>Administrator:</strong> Akses penuh ke semua fitur sistem</li>
-                                <li><strong>Staff:</strong> Dapat melihat dan mengelola penugasan yang diberikan</li>
-                                <li><strong>Viewer (Pimpinan):</strong> Hanya dapat melihat laporan dan statistik</li>
-                                <li>Password default untuk pengguna baru: minimal 8 karakter</li>
+                                <li><strong>Administrator:</strong> Mengelola seluruh sistem, pengguna, divisi, dan penugasan.</li>
+
+                                <li><strong>Kepala Divisi:</strong> Membuat penugasan untuk divisinya, memilih staff yang bertugas, memantau progres, serta memverifikasi hasil pekerjaan.</li>
+
+                                <li><strong>Staff:</strong> Melihat penugasan yang diterima, mengunggah hasil pekerjaan, dan memperbarui progres.</li>
+
+                                <li><strong>Viewer (Pimpinan):</strong> Hanya melihat laporan, statistik, dan perkembangan seluruh penugasan.</li>
+                                <li>Password pengguna ditentukan saat akun dibuat dan minimal terdiri dari 8 karakter.</li>
                             </ul>
                         </div>
                     </div>
                 </div>
             </div>
-            
+
             <!-- Footer -->
             <div class="dashboard-footer">
                 <div class="d-flex justify-content-between align-items-center">
@@ -463,4 +482,5 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>

@@ -380,6 +380,27 @@
 
         <!-- Main Content -->
         <div class="main-content">
+            @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="fas fa-check-circle me-2"></i>
+                {{ session('success') }}
+
+                <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+                </button>
+            </div>
+            @endif
+
+            @if($errors->any())
+            <div class="alert alert-danger">
+                <ul class="mb-0">
+                    @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+            @endif
             <!-- Header -->
             <div class="dashboard-header">
                 <div class="d-flex justify-content-between align-items-center">
@@ -417,10 +438,10 @@
                                 {{ $assignment->priority_text }}
                             </span>
                             @if($assignment->deadline < now() && !in_array($assignment->status, ['completed', 'on_air']))
-                            <span class="badge bg-danger">
-                                <i class="fas fa-exclamation-triangle me-1"></i> Terlambat
-                            </span>
-                            @endif
+                                <span class="badge bg-danger">
+                                    <i class="fas fa-exclamation-triangle me-1"></i> Terlambat
+                                </span>
+                                @endif
                         </div>
                     </div>
                     <div class="col-md-6 text-md-end">
@@ -428,8 +449,8 @@
                         <div class="fw-bold {{ $assignment->deadline < now() && !in_array($assignment->status, ['completed', 'on_air']) ? 'text-danger' : 'text-dark' }}">
                             {{ $assignment->deadline->format('d F Y') }}
                             @if($assignment->deadline < now() && !in_array($assignment->status, ['completed', 'on_air']))
-                            <br><small>(Terlambat {{ $assignment->deadline->diffForHumans() }})</small>
-                            @endif
+                                <br><small>(Terlambat {{ $assignment->deadline->diffForHumans() }})</small>
+                                @endif
                         </div>
                     </div>
                 </div>
@@ -495,62 +516,62 @@
                         <h5 class="card-title">
                             <i class="fas fa-file-upload me-2"></i>Output & Hasil Kerja
                         </h5>
-                        
+
                         @if($assignment->outputs->count() > 0)
-                            @foreach($assignment->outputs as $output)
-                            <div class="output-file">
-                                <div class="file-icon">
+                        @foreach($assignment->outputs as $output)
+                        <div class="output-file">
+                            <div class="file-icon">
+                                @if($output->type === 'file')
+                                @if(in_array(pathinfo($output->file_name, PATHINFO_EXTENSION), ['jpg', 'jpeg', 'png', 'gif']))
+                                <i class="fas fa-image"></i>
+                                @elseif(in_array(pathinfo($output->file_name, PATHINFO_EXTENSION), ['mp4', 'mov', 'avi']))
+                                <i class="fas fa-video"></i>
+                                @elseif(in_array(pathinfo($output->file_name, PATHINFO_EXTENSION), ['pdf']))
+                                <i class="fas fa-file-pdf"></i>
+                                @else
+                                <i class="fas fa-file"></i>
+                                @endif
+                                @else
+                                <i class="fas fa-link"></i>
+                                @endif
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-bold">
                                     @if($output->type === 'file')
-                                        @if(in_array(pathinfo($output->file_name, PATHINFO_EXTENSION), ['jpg', 'jpeg', 'png', 'gif']))
-                                        <i class="fas fa-image"></i>
-                                        @elseif(in_array(pathinfo($output->file_name, PATHINFO_EXTENSION), ['mp4', 'mov', 'avi']))
-                                        <i class="fas fa-video"></i>
-                                        @elseif(in_array(pathinfo($output->file_name, PATHINFO_EXTENSION), ['pdf']))
-                                        <i class="fas fa-file-pdf"></i>
-                                        @else
-                                        <i class="fas fa-file"></i>
-                                        @endif
+                                    {{ $output->file_name }}
+                                    <small class="text-muted ms-2">({{ round($output->file_size / 1024, 1) }} KB)</small>
                                     @else
-                                        <i class="fas fa-link"></i>
-                                    @endif
-                                </div>
-                                <div class="flex-grow-1">
-                                    <div class="fw-bold">
-                                        @if($output->type === 'file')
-                                            {{ $output->file_name }}
-                                            <small class="text-muted ms-2">({{ round($output->file_size / 1024, 1) }} KB)</small>
-                                        @else
-                                            <a href="{{ $output->link_url }}" target="_blank" class="text-primary">
-                                                {{ $output->link_url }}
-                                            </a>
-                                        @endif
-                                    </div>
-                                    <div class="text-muted small">
-                                        Diupload oleh {{ $output->uploadedBy->name }} • 
-                                        {{ $output->created_at->format('d/m/Y H:i') }}
-                                        @if($output->description)
-                                            <br>{{ $output->description }}
-                                        @endif
-                                    </div>
-                                </div>
-                                <div>
-                                    @if($output->type === 'file')
-                                    <a href="{{ Storage::url($output->file_path) }}" target="_blank" class="btn btn-sm btn-outline-primary">
-                                        <i class="fas fa-download"></i>
+                                    <a href="{{ $output->link_url }}" target="_blank" class="text-primary">
+                                        {{ $output->link_url }}
                                     </a>
                                     @endif
-                                    @if($output->uploaded_by == auth()->id())
-                                    <form action="{{ route('staff.assignments.delete-output', ['assignment' => $assignment, 'output' => $output]) }}" method="POST" class="d-inline">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Hapus output ini?')">
-                                            <i class="fas fa-trash"></i>
-                                        </button>
-                                    </form>
+                                </div>
+                                <div class="text-muted small">
+                                    Diupload oleh {{ $output->uploadedBy->name }} •
+                                    {{ $output->created_at->format('d/m/Y H:i') }}
+                                    @if($output->description)
+                                    <br>{{ $output->description }}
                                     @endif
                                 </div>
                             </div>
-                            @endforeach
+                            <div>
+                                @if($output->type === 'file')
+                                <a href="{{ Storage::url($output->file_path) }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-download"></i>
+                                </a>
+                                @endif
+                                @if($output->uploaded_by == auth()->id())
+                                <form action="{{ route('staff.assignments.delete-output', ['assignment' => $assignment, 'output' => $output]) }}" method="POST" class="d-inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Hapus output ini?')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                                @endif
+                            </div>
+                        </div>
+                        @endforeach
                         @else
                         <div class="text-center py-4">
                             <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
@@ -573,7 +594,7 @@
                                         <label class="btn btn-outline-primary" for="type_file">
                                             <i class="fas fa-file me-2"></i>File
                                         </label>
-                                        
+
                                         <input type="radio" class="btn-check" name="type" id="type_link" value="link" autocomplete="off">
                                         <label class="btn btn-outline-primary" for="type_link">
                                             <i class="fas fa-link me-2"></i>Link
@@ -585,7 +606,7 @@
                                     <textarea class="form-control" id="description" name="description" rows="2" placeholder="Deskripsi output..."></textarea>
                                 </div>
                             </div>
-                            
+
                             <!-- File Upload Section -->
                             <div id="fileSection">
                                 <div class="mb-3">
@@ -594,7 +615,7 @@
                                     <div class="form-text">Maksimal 20MB. Format: JPG, PNG, PDF, DOC, MP4</div>
                                 </div>
                             </div>
-                            
+
                             <!-- Link Input Section (hidden by default) -->
                             <div id="linkSection" style="display: none;">
                                 <div class="mb-3">
@@ -603,7 +624,7 @@
                                     <div class="form-text">Contoh: Google Drive, YouTube, Vimeo, dll.</div>
                                 </div>
                             </div>
-                            
+
                             <div class="text-end">
                                 <button type="submit" class="btn btn-primary">
                                     <i class="fas fa-upload me-2"></i>Upload Output
@@ -620,7 +641,7 @@
                         <h5 class="card-title">
                             <i class="fas fa-history me-2"></i>Riwayat Status
                         </h5>
-                        
+
                         @if($assignment->statusLogs->count() > 0)
                         <div class="timeline">
                             @foreach($assignment->statusLogs->sortByDesc('created_at') as $log)
@@ -665,6 +686,36 @@
                                 <span>Status Saat Ini</span>
                                 <span class="badge {{ $assignment->status }}">{{ $assignment->status_text }}</span>
                             </div>
+                            <form action="{{ route('staff.assignments.update-status', $assignment) }}" method="POST" class="mt-3">
+                                @csrf
+                                @method('PATCH')
+
+                                <label class="form-label fw-bold">
+                                    Ubah Status Progress
+                                </label>
+
+                                <select name="status" class="form-select mb-2">
+                                    <option value="shooting" {{ $assignment->status == 'shooting' ? 'selected' : '' }}>
+                                        Proses Liputan / Shooting
+                                    </option>
+
+                                    <option value="editing" {{ $assignment->status == 'editing' ? 'selected' : '' }}>
+                                        Proses Editing
+                                    </option>
+
+                                    <option value="revision" {{ $assignment->status == 'revision' ? 'selected' : '' }}>
+                                        Revisi
+                                    </option>
+
+                                    <option value="ready_to_air" {{ $assignment->status == 'ready_to_air' ? 'selected' : '' }}>
+                                        Siap Tayang
+                                    </option>
+                                </select>
+
+                                <button type="submit" class="btn btn-primary w-100">
+                                    Simpan Status
+                                </button>
+                            </form>
                             <div class="list-group-item d-flex justify-content-between align-items-center">
                                 <span>Prioritas</span>
                                 <span class="badge priority-{{ $assignment->priority }}">{{ $assignment->priority_text }}</span>
@@ -673,11 +724,11 @@
                                 <span>Sisa Waktu</span>
                                 <span class="fw-bold {{ $assignment->deadline < now() ? 'text-danger' : 'text-success' }}">
                                     @if($assignment->deadline < now())
-                                    Terlambat {{ $assignment->deadline->diffForHumans() }}
-                                    @else
-                                    {{ $assignment->deadline->diffForHumans(['parts' => 2]) }}
-                                    @endif
-                                </span>
+                                        Terlambat {{ $assignment->deadline->diffForHumans() }}
+                                        @else
+                                        {{ $assignment->deadline->diffForHumans(['parts' => 2]) }}
+                                        @endif
+                                        </span>
                             </div>
                             <div class="list-group-item d-flex justify-content-between align-items-center">
                                 <span>Jumlah Output</span>
@@ -757,10 +808,11 @@
 
             fileRadio.addEventListener('change', toggleUploadType);
             linkRadio.addEventListener('change', toggleUploadType);
-            
+
             // Inisialisasi awal
             toggleUploadType();
         });
     </script>
 </body>
+
 </html>

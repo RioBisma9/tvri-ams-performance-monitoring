@@ -12,7 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('assignments', function (Blueprint $table) {
-            //
+
+            $table->foreignId('kepala_divisi_id')
+                ->nullable()
+                ->after('division_id')
+                ->constrained('users')
+                ->nullOnDelete();
+
         });
     }
 
@@ -22,7 +28,10 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('assignments', function (Blueprint $table) {
-            //
+
+            $table->dropForeign(['kepala_divisi_id']);
+            $table->dropColumn('kepala_divisi_id');
+
         });
     }
 };

@@ -55,6 +55,11 @@ class Assignment extends Model
         return $this->hasMany(AssignmentOutput::class);
     }
 
+    public function histories()
+    {
+        return $this->hasMany(AssignmentHistory::class);
+    }
+
     // Helper method: Status dalam bahasa Indonesia
     public function getStatusTextAttribute()
     {

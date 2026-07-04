@@ -111,10 +111,13 @@ class User extends Authenticatable
         return $this->role === 'viewer';
     }
 
+    /**
+     * Helper method: Cek apakah user adalah kepala divisi
+     */
     public function isKepalaDivisi()
-{
-    return $this->role === 'kepala_divisi';
-}
+    {
+        return $this->role === 'kepala_divisi';
+    }
 
     /**
      * Helper method: Dapatkan role dalam bahasa Indonesia
@@ -124,6 +127,7 @@ class User extends Authenticatable
         $roles = [
             'admin' => 'Administrator',
             'staff' => 'Staff',
+            'kepala_divisi' => 'Kepala Divisi',
             'viewer' => 'Pimpinan/Viewer',
         ];
 
@@ -162,12 +166,12 @@ class User extends Authenticatable
     {
         // Penugasan yang dibuat oleh user ini
         $created = $this->createdAssignments;
-        
+
         // Penugasan di mana user ini adalah anggota
         $asMember = Assignment::whereHas('members', function ($query) {
             $query->where('user_id', $this->id);
         })->get();
-        
+
         // Gabungkan dan hapus duplikat
         return $created->merge($asMember)->unique('id');
     }
@@ -186,8 +190,8 @@ class User extends Authenticatable
     public function getOverdueAssignmentsAttribute()
     {
         return $this->relatedAssignments->filter(function ($assignment) {
-            return $assignment->deadline < now() && 
-                   !in_array($assignment->status, ['completed', 'on_air']);
+            return $assignment->deadline < now() &&
+                !in_array($assignment->status, ['completed', 'on_air']);
         });
     }
 
@@ -208,12 +212,12 @@ class User extends Authenticatable
         if ($this->isAdmin()) {
             return true;
         }
-        
+
         // Staff hanya memiliki akses ke divisinya sendiri
         if ($this->isStaff()) {
             return $this->division_id == $divisionId;
         }
-        
+
         // Viewer memiliki akses terbatas
         return false;
     }

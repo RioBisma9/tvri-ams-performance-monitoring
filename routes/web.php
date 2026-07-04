@@ -4,6 +4,8 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\DivisionController as AdminDivisionController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\AssignmentController as AdminAssignmentController;
+use App\Http\Controllers\KepalaDivisi\AssignmentController as KepalaDivisiAssignmentController;
+use App\Http\Controllers\KepalaDivisi\DashboardController as KepalaDivisiDashboardController;
 use App\Http\Controllers\Staff\DashboardController as StaffDashboardController;
 use App\Http\Controllers\Staff\AssignmentController as StaffAssignmentController;
 use App\Http\Controllers\Viewer\DashboardController as ViewerDashboardController;
@@ -27,17 +29,21 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    // Redirect berdasarkan role
     $user = auth()->user();
-    
+
     if ($user->isAdmin()) {
         return redirect()->route('admin.dashboard');
+
+    } elseif ($user->isKepalaDivisi()) {
+        return redirect()->route('kepala_divisi.dashboard');
+
     } elseif ($user->isStaff()) {
         return redirect()->route('staff.dashboard');
+
     } elseif ($user->isViewer()) {
         return redirect()->route('viewer.dashboard');
     }
-    
+
     return redirect()->route('login');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -82,6 +88,42 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     });
 });
 
+
+// Rute Kepala Divisi
+Route::middleware(['auth', 'kepala_divisi'])->prefix('kepala-divisi')->group(function () {
+
+    Route::get('/dashboard', [KepalaDivisiDashboardController::class, 'index'])
+        ->name('kepala_divisi.dashboard');
+
+    Route::get('/assignments', [KepalaDivisiAssignmentController::class, 'index'])
+        ->name('kepala_divisi.assignments.index');
+
+    Route::get('/assignments/create', [KepalaDivisiAssignmentController::class, 'create'])
+    ->name('kepala_divisi.assignments.create');
+
+    Route::get('/assignments/{assignment}', [KepalaDivisiAssignmentController::class, 'show'])
+    ->name('kepala_divisi.assignments.show');
+
+    Route::get('/assignments/{assignment}/edit', [KepalaDivisiAssignmentController::class, 'edit'])
+    ->name('kepala_divisi.assignments.edit');
+
+    Route::put('/assignments/{assignment}', [KepalaDivisiAssignmentController::class, 'update'])
+    ->name('kepala_divisi.assignments.update');
+
+    Route::delete('/assignments/{assignment}', [KepalaDivisiAssignmentController::class, 'destroy'])
+    ->name('kepala_divisi.assignments.destroy');
+
+    Route::post('/assignments', [KepalaDivisiAssignmentController::class, 'store'])
+    ->name('kepala_divisi.assignments.store');
+
+    Route::patch(
+    '/assignments/{assignment}/status',
+    [KepalaDivisiAssignmentController::class, 'updateStatus']
+)->name('kepala_divisi.assignments.update-status');
+
+});
+
+
 // Rute staff dengan middleware staff
 Route::middleware(['auth', 'staff'])->prefix('staff')->group(function () {
     Route::get('/dashboard', [StaffDashboardController::class, 'index'])->name('staff.dashboard');
@@ -91,6 +133,8 @@ Route::middleware(['auth', 'staff'])->prefix('staff')->group(function () {
     Route::get('/{assignment}', [StaffAssignmentController::class, 'show'])->name('staff.assignments.show');
     Route::post('/{assignment}/output', [StaffAssignmentController::class, 'storeOutput'])->name('staff.assignments.store-output');
     Route::delete('/{assignment}/output/{output}', [StaffAssignmentController::class, 'deleteOutput'])->name('staff.assignments.delete-output');
+    Route::patch('/{assignment}/status', [StaffAssignmentController::class, 'updateStatus'])
+        ->name('staff.assignments.update-status');
 });
 });
 

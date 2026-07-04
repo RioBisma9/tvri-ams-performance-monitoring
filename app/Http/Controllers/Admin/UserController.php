@@ -28,7 +28,7 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
-            'role' => 'required|in:admin,staff,viewer',
+            'role' => 'required|in:admin,kepala_divisi,staff,viewer',
             'division_id' => 'nullable|exists:divisions,id',
         ]);
 
@@ -55,7 +55,7 @@ class UserController extends Controller
     {
         $rules = [
             'name' => 'required|string|max:255',
-            'role' => 'required|in:admin,staff,viewer',
+            'role' => 'required|in:admin,kepala_divisi,staff,viewer',
             'division_id' => 'nullable|exists:divisions,id',
         ];
 

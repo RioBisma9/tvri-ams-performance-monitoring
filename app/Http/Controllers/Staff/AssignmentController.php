@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Staff;
 use App\Http\Controllers\Controller;
 use App\Models\Assignment;
 use App\Models\AssignmentOutput;
+use App\Models\AssignmentStatusLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -163,4 +164,34 @@ class AssignmentController extends Controller
         return redirect()->back()
             ->with('success', 'Output berhasil dihapus!');
     }
+
+    public function updateStatus(Request $request, Assignment $assignment)
+    {
+    $request->validate([
+        'status' => 'required|in:shooting,editing,revision,ready_to_air',
+    ]);
+
+    $user = Auth::user();
+
+    if (!$assignment->members->contains('user_id', $user->id)) {
+        abort(403, 'Anda tidak memiliki akses ke penugasan ini.');
+    }
+
+    $oldStatus = $assignment->status;
+
+    $assignment->update([
+    'status' => $request->status,
+]);
+
+AssignmentStatusLog::create([
+    'assignment_id' => $assignment->id,
+    'changed_by' => $user->id,
+    'old_status' => $oldStatus,
+    'new_status' => $request->status,
+    'notes' => null,
+]);
+
+return redirect()->back()
+    ->with('success', 'Status penugasan berhasil diperbarui.');
+}
 }

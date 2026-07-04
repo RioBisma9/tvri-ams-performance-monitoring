@@ -254,7 +254,13 @@
                             <select class="form-select" id="role" name="role" required>
                                 <option value="">Pilih Role</option>
                                 <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>Administrator</option>
+
+                                <option value="kepala_divisi" {{ old('role') == 'kepala_divisi' ? 'selected' : '' }}>
+                                    Kepala Divisi
+                                </option>
+
                                 <option value="staff" {{ old('role') == 'staff' ? 'selected' : '' }}>Staff</option>
+
                                 <option value="viewer" {{ old('role') == 'viewer' ? 'selected' : '' }}>Viewer (Pimpinan)</option>
                             </select>
                         </div>
@@ -269,7 +275,9 @@
                                 </option>
                                 @endforeach
                             </select>
-                            <small class="text-muted">Untuk staff, pilih divisi tempat bekerja</small>
+                            <small class="text-muted">
+                                Wajib dipilih untuk Staff dan Kepala Divisi.
+                            </small>
                         </div>
                     </div>
 
@@ -277,9 +285,13 @@
                         <i class="fas fa-info-circle me-2"></i>
                         <strong>Informasi:</strong>
                         <ul class="mb-0 mt-2">
-                            <li><strong>Administrator:</strong> Akses penuh ke semua fitur sistem</li>
-                            <li><strong>Staff:</strong> Dapat mengelola penugasan yang diberikan</li>
-                            <li><strong>Viewer:</strong> Hanya dapat melihat laporan dan statistik</li>
+                            <li><strong>Administrator:</strong> Mengelola seluruh sistem dan menunjuk Kepala Divisi untuk setiap penugasan.</li>
+
+                            <li><strong>Kepala Divisi:</strong> Membagi tugas kepada staff, memeriksa hasil pekerjaan, memberikan nilai, dan mengirim ringkasan hasil ke Administrator.</li>
+
+                            <li><strong>Staff:</strong> Mengerjakan tugas yang diberikan Kepala Divisi dan mengunggah hasil pekerjaan berupa file atau tautan.</li>
+
+                            <li><strong>Viewer:</strong> Hanya dapat melihat laporan dan statistik.</li>
                         </ul>
                     </div>
 
