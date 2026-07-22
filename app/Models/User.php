@@ -111,6 +111,11 @@ class User extends Authenticatable
         return $this->role === 'viewer';
     }
 
+    public function isKepalaDivisi()
+{
+    return $this->role === 'kepala_divisi';
+}
+
     /**
      * Helper method: Dapatkan role dalam bahasa Indonesia
      */
