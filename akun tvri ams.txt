@@ -1,0 +1,47 @@
+DAFTAR AKUN YANG SUDAH DIBUAT:
+
+Admin TVRI
+
+Email: admin@tvrikalsel.test
+
+Password: password123
+
+Role: admin
+
+Staff Reporter Berita
+
+Email: staff.berita@tvrikalsel.test
+
+Password: password123
+
+Role: staff
+
+Divisi: Berita
+
+Staff Kameraman
+
+Email: staff.kamera@tvrikalsel.test
+
+Password: password123
+
+Role: staff
+
+Divisi: Berita
+
+Staff Editor Program
+
+Email: staff.editor@tvrikalsel.test
+
+Password: password123
+
+Role: staff
+
+Divisi: Program
+
+Pimpinan/Viewer
+
+Email: viewer@tvrikalsel.test
+
+Password: password123
+
+Role: viewer
